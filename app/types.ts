@@ -43,3 +43,22 @@ export interface User {
   telegram_handle?: string;
   created_at: number;
 }
+
+export interface ScrapedPost {
+  id: string;
+  platform: 'Telegram' | 'X';
+  caller_name: string;
+  timestamp: number;
+  text: string;
+  post_link: string;
+  tickers: string[];
+  contract_addresses: string[];
+  confidence_score: number;
+}
+
+export interface CallDetectionSignal {
+  has_keywords: boolean;
+  tickers: string[];
+  contract_addresses: string[];
+  score: number;
+}
